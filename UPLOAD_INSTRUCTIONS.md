@@ -1,26 +1,12 @@
-# Rishi Portfolio — Lobby Character & GitHub Pages Update Pack
+# Rishi Portfolio — Realistic Human Lobby Character Pack (v2)
 
-This ZIP contains all ready-to-upload files from our setup:
-
-## Included Files
-- `next.config.mjs` — Next.js static export configuration for GitHub Pages (`/rishi-portfolio`).
-- `.github/workflows/deploy.yml` — Automated GitHub Actions build & deploy workflow.
-- `components/LobbyCharacter.tsx` — Drop-in realistic 3D tactical operator lobby component with **manual drag-only rotation** (`autoRotate` starts `OFF`), smooth inertia, subtle idle breathing, 3-point theme lighting (`sunset`, `night`, `storm`, `daylight`), and automatic `.glb` model loader support.
-- `public/models/README.txt` — Instructions for optionally dropping in a custom Sketchfab/Mixamo `character.glb` file.
-- `V0_PROMPT.txt` — Copy-paste prompt if you also want to apply the changes inside v0.
+## What Was Fixed in v2
+1. **Manual Rotation Only:** Automatic 360° spinning is turned OFF when the site opens. The character starts facing forward at 0° and only rotates when the player drags it (mouse or touch) or clicks the rotate buttons.
+2. **Realistic 3D Human Character:** Replaced the blocky robot with a real rigged 3D human tactical character (`Soldier.glb`) loaded via Three.js `GLTFLoader` with its built-in realistic `Idle` breathing animation and 3-point lighting synced to SUNSET / NIGHT / STORM / DAYLIGHT.
 
 ## How to Upload to GitHub
-1. **Unzip** `rishi-portfolio-lobby-update.zip` on your computer first (GitHub does not auto-extract `.zip` files).
-2. Open your repository (`Code-Rishii/rishi-portfolio`) on GitHub and click **Add file -> Upload files**.
-3. Drag and drop `next.config.mjs`, the `components` folder, and the `public` folder onto the upload area, then click **Commit changes**.
-   - *Note:* If GitHub already has `.github/workflows/deploy.yml` working from your first deploy, you do not need to re-upload it.
-4. In your main lobby file inside `app/` or `components/`, replace your old blocky character component with:
-
-```tsx
-import LobbyCharacter from "@/components/LobbyCharacter";
-
-// Inside your lobby JSX:
-<LobbyCharacter theme="sunset" />
-```
-
-*(Pass your current lobby weather/time state to `theme` — `"sunset" | "night" | "storm" | "daylight"` — so the 3D lighting updates automatically when you switch modes.)*
+1. Extract this ZIP file on your computer first (GitHub does not auto-extract ZIP files).
+2. Open your repository (`Code-Rishii/rishi-portfolio`) -> click **Add file -> Upload files**.
+3. Upload the extracted `components` and `public` folders and click **Commit changes**.
+4. In your main lobby page inside `app/` or `components/`, make sure you render `LobbyCharacter` in place of the old blocky robot component.
+5. Wait 1–2 minutes for GitHub Actions to finish deploying, then refresh your live site.
