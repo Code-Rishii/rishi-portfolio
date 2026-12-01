@@ -1,17 +1,14 @@
 /** @type {import('next').NextConfig} */
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-
 const nextConfig = {
   output: 'export',
-  trailingSlash: true,
-  basePath,
-  assetPrefix: basePath ? `${basePath}/` : undefined,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  basePath: '/rishi-portfolio',
+  assetPrefix: '/rishi-portfolio/',
   images: {
     unoptimized: true,
   },
-}
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+};
 
-export default nextConfig
+export default nextConfig;
