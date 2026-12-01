@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant short (@media (max-height: 560px));
+
+@theme inline {
+  --font-sans: var(--font-chakra), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-tech-mono), ui-monospace, monospace;
+  --color-cyber: var(--cyber);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.13 0.015 240);
+  --foreground: oklch(0.95 0.01 220);
+  --card: oklch(0.17 0.02 240);
+  --card-foreground: oklch(0.95 0.01 220);
+  --popover: oklch(0.17 0.02 240);
+  --popover-foreground: oklch(0.95 0.01 220);
+  --primary: oklch(0.84 0.13 205);
+  --primary-foreground: oklch(0.15 0.02 240);
+  --secondary: oklch(0.24 0.025 240);
+  --secondary-foreground: oklch(0.95 0.01 220);
+  --muted: oklch(0.22 0.02 240);
+  --muted-foreground: oklch(0.72 0.03 225);
+  --accent: oklch(0.83 0.16 78);
+  --accent-foreground: oklch(0.18 0.03 60);
+  --destructive: oklch(0.64 0.22 25);
+  --border: oklch(0.84 0.13 205 / 25%);
+  --input: oklch(0.84 0.13 205 / 25%);
+  --ring: oklch(0.84 0.13 205);
+  --radius: 0.25rem;
+  --cyber: oklch(0.84 0.13 205);
+  --gold: oklch(0.83 0.16 78);
+  --danger: oklch(0.64 0.22 25);
+}
+
+@theme {
+  --animate-breathe: breathe 4.5s ease-in-out infinite;
+  --animate-flicker: flicker 5s linear infinite;
+  --animate-radar: radar 3.2s linear infinite;
+  --animate-play-pulse: play-pulse 1.8s ease-in-out infinite;
+  --animate-hit-pop: hit-pop 0.45s ease-out forwards;
+  --animate-feedback: feedback 0.9s ease-out forwards;
+  --animate-recoil: recoil 0.16s ease-out;
+  --animate-swap: swap 0.48s ease-in-out;
+  --animate-punch: punch 0.36s ease-out forwards;
+  --animate-gun-dip: gun-dip 0.36s ease-out;
+  --animate-muzzle: muzzle 0.1s ease-out forwards;
+  --animate-glow-flash: glow-flash 0.6s ease-out forwards;
+  --animate-game-enter: game-enter 0.7s ease-out;
+  --animate-shadow-pulse: shadow-pulse 4.5s ease-in-out infinite;
+
+  @keyframes breathe {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-0.6%) scaleY(1.012); }
+  }
+  @keyframes shadow-pulse {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.96); }
+  }
+  @keyframes flicker {
+    0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+    20%, 63% { opacity: 0.35; }
+  }
+  @keyframes radar {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes play-pulse {
+    0%, 100% { filter: drop-shadow(0 0 6px oklch(0.83 0.16 78 / 0.55)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 22px oklch(0.83 0.16 78 / 0.95)); transform: scale(1.025); }
+  }
+  @keyframes hit-pop {
+    0% { transform: scale(0.5) rotate(45deg); opacity: 0; }
+    30% { transform: scale(1.25) rotate(45deg); opacity: 1; }
+    100% { transform: scale(1) rotate(45deg); opacity: 0; }
+  }
+  @keyframes feedback {
+    0% { transform: translateY(6px) scale(0.9); opacity: 0; }
+    15% { transform: translateY(0) scale(1.05); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translateY(-22px) scale(1); opacity: 0; }
+  }
+  @keyframes recoil {
+    0% { transform: translateY(0) rotate(0); }
+    35% { transform: translateY(5%) rotate(-1.2deg); }
+    100% { transform: translateY(0) rotate(0); }
+  }
+  @keyframes swap {
+    0% { transform: translateY(0) rotate(0); }
+    45% { transform: translateY(85%) rotate(8deg); }
+    55% { transform: translateY(85%) rotate(-6deg); }
+    100% { transform: translateY(0) rotate(0); }
+  }
+  @keyframes punch {
+    0% { transform: translate(-50%, 90%) scale(0.85); opacity: 1; }
+    40% { transform: translate(-50%, -18%) scale(1.15); opacity: 1; }
+    100% { transform: translate(-50%, 100%) scale(0.85); opacity: 0; }
+  }
+  @keyframes gun-dip {
+    0% { transform: translateY(0); }
+    40% { transform: translateY(40%) rotate(10deg); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes muzzle {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); }
+  }
+  @keyframes glow-flash {
+    0% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+  @keyframes game-enter {
+    0% { opacity: 0; transform: scale(1.25); filter: blur(8px); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0); }
+  }
+}
+
+@utility chamfer {
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+@utility chamfer-sm {
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+@utility hud-glass {
+  background: linear-gradient(180deg, oklch(0.2 0.03 230 / 0.78), oklch(0.11 0.02 240 / 0.66));
+  backdrop-filter: blur(6px);
+}
+
+@utility scanlines {
+  background-image: repeating-linear-gradient(to bottom, oklch(1 0 0 / 0.035) 0 1px, transparent 1px 3px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
